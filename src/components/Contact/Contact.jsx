@@ -42,18 +42,27 @@ function Contact() {
     if (Object.keys(newErrors).length === 0) {
       setStatus("Sending...");
 
-      await new Promise((resolve) =>
-        setTimeout(resolve, 1500)
-      );
+      try {
+        await fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            "form-name": "contact",
+            ...formData,
+          }).toString(),
+        });
 
-      setStatus("✅ Message sent");
+        setStatus("✅ Message sent");
 
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
+        setFormData({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
+        });
+      } catch {
+        setStatus("❌ Something went wrong, please try again");
+      }
 
       setTimeout(() => {
         setStatus("");
@@ -67,7 +76,22 @@ function Contact() {
 
       <p>Feel free to reach out to me!</p>
 
-      <form id="contact-form" onSubmit={handleSubmit}>
+      <form
+        id="contact-form"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        onSubmit={handleSubmit}
+      >
+        <input type="hidden" name="form-name" value="contact" />
+
+        <p style={{ display: "none" }}>
+          <label>
+            Don&apos;t fill this out: <input name="bot-field" />
+          </label>
+        </p>
+
         <div className="form-group">
           <label>Name</label>
 
