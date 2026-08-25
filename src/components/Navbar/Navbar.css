@@ -1,0 +1,162 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background-color: var(--primary);
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.theme-toggle,
+.menu-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: var(--primary);
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+/* =========================
+   DARK THEME
+========================= */
+
+body[data-theme="dark"] {
+  background-color: #1f1519;
+  color: #f5f5f5;
+}
+
+/* About, Skills, Projects, Contact */
+body[data-theme="dark"] .about-section,
+body[data-theme="dark"] .skills-section,
+body[data-theme="dark"] .projects-section,
+body[data-theme="dark"] .contact-section {
+  background-color: #1f1519;
+  color: #f5f5f5;
+}
+
+/* Project cards */
+body[data-theme="dark"] .project-card {
+  background-color: #33242a;
+  color: #f5f5f5;
+  border-color: #555;
+}
+
+/* Skill cards */
+body[data-theme="dark"] .skill-item {
+  background-color: #33242a;
+  color: #f5f5f5;
+}
+
+/* About text */
+body[data-theme="dark"] .about-text,
+body[data-theme="dark"] .profile-figure {
+  color: #f5f5f5;
+}
+
+/* Contact form labels */
+body[data-theme="dark"] .form-group label {
+  color: var(--accent);
+}
+
+/* Input fields */
+body[data-theme="dark"] .form-group input,
+body[data-theme="dark"] .form-group textarea,
+body[data-theme="dark"] .form-group select {
+  background-color: #33242a;
+  color: white;
+  border-color: #9ff4f7;
+}
+
+/* Placeholder */
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder {
+  color: #bdbdbd;
+}
+
+/* Filter buttons */
+body[data-theme="dark"] .filter-buttons button {
+  color: white;
+  border-color: var(--accent);
+}
+
+body[data-theme="dark"] .filter-buttons button.active,
+body[data-theme="dark"] .filter-buttons button:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Smooth transition */
+body,
+.about-section,
+.skills-section,
+.projects-section,
+.contact-section,
+.project-card,
+.skill-item,
+input,
+textarea,
+select {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}

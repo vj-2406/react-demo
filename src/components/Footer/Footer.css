@@ -1,0 +1,22 @@
+.site-footer {
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 40px 5%;
+}
+
+.site-footer nav {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}

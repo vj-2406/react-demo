@@ -1,0 +1,35 @@
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.skill-item {
+  background: var(--light);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  text-align: center;
+  padding: 30px 20px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.skill-bar {
+  width: 100%;
+  height: 10px;
+  background: #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.skill-progress {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 10px;
+}
